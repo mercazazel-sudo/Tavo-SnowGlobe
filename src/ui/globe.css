@@ -7,5 +7,5 @@
 .wsg-menu button { width: 46px; height: 56px; margin: 0; padding: 4px; display: flex; align-items: center; justify-content: center; border-radius: 11px; border: 1px solid transparent; background: rgb(255 255 255 / .08); color: #f1d58a; font-size: 24px; line-height: 1; cursor: pointer; }
 .wsg-menu button[aria-pressed="true"] { border-color: #d9b45a; background: rgb(217 180 90 / .22); }
 .wsg-menu img { max-width: 100%; max-height: 100%; pointer-events: none; }
-.wsg-globe.is-pinned { cursor: ew-resize; }
+.wsg-globe.is-pinned { cursor: move; }
 .wsg-menu .wsg-pin svg { pointer-events: none; }

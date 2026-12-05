@@ -75,7 +75,17 @@ ${fs.readFileSync(path.join(SRC, 'ui/globe.html'), 'utf8')}`;
     const swing = await run(`document.querySelector('.wsg-globe').style.transform`);
     check('закреплённый качается', /translateX\((2|3)\d/.test(swing), swing);
     check('закреплённый не уезжает', await run(`document.querySelector('.wsg-globe').style.left+'|'+document.querySelector('.wsg-globe').style.top`) === `${await run('__saved.at.x')}px|${await run('__saved.at.y')}px`);
+    const seen = [];
+    for (let i = 0; i <= 16; i++) {
+      const a = i / 16 * Math.PI * 2;
+      await touch('touchMove', ax + Math.cos(a) * 90, ay + Math.sin(a) * 90); await sleep(60);
+      const m = (await run(`document.querySelector('.wsg-globe').style.transform`)).match(/translateX\((-?[\d.]+)px\) translateY\((-?[\d.]+)px\)/);
+      if (m) seen.push([+m[1], +m[2]]);
+    }
+    const xs = seen.map(p => p[0]), ys = seen.map(p => p[1]);
+    check('закреплённый ходит по кругу', Math.min(...xs) < -20 && Math.max(...xs) > 20 && Math.min(...ys) < -14 && Math.max(...ys) > 14, `x ${Math.min(...xs)}..${Math.max(...xs)}, y ${Math.min(...ys)}..${Math.max(...ys)}`);
     await touch('touchEnd'); await sleep(2500);
+    check('вернулся в точку', (await run(`document.querySelector('.wsg-globe').style.transform`)) === '');
     await press(); await tapPin(); check('открепляется', await run('__saved.pinned === false'));
     const free = await rect(); await touch('touchStart', free.x + 50, free.y + 60);
     for (let i = 1; i <= 6; i++) { await touch('touchMove', free.x + 50 + i * 20, free.y + 60); await sleep(30); }

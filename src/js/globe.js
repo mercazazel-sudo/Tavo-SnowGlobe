@@ -108,8 +108,9 @@ const BASE_WIDTH = 104;
 const GAP = 8;
 const TAP_SLOP = 8;
 const HOLD_MS = 480;
-/** Насколько закреплённый шар отклоняется в сторону, px. */
+/** Насколько закреплённый шар отклоняется от точки, px: вбок и по высоте. */
 const SWING = 34;
+const SWING_Y = 24;
 /** Высота фигуры в долях радиуса стекла. */
 const FIGURES = { tree: { file: 'tree', h: 1.3 }, treeWhite: { file: 'tree-white', h: 1.3 }, deer: { file: 'deer-standing', h: 1.12 }, strenia: { file: 'strenia', h: 1.34 } };
 const report = (where, error) => console.error(`[snow-globe] ${where}:`, error);
@@ -159,7 +160,7 @@ function start() {
   let layers = null, building = 0;
   const size = { w: 0, h: 0 };
   const pos = { x: 0, y: 0 };
-  const rock = { x: 0, v: 0 };                       // качание из стороны в сторону
+  const rock = { x: 0, y: 0, v: 0, vy: 0 };          // смещение от точки: качание и ход закреплённого
   const last = { x: 0, y: 0, vx: 0, vy: 0, time: 0 };
   let drag = null, frame = 0, hold = 0;
 
@@ -306,19 +307,21 @@ function start() {
       if (!(drag?.pinned && drag.moved)) {
         rock.v += (-rock.x * 170 - rock.v * 5) * dt;
         rock.x += rock.v * dt;
+        rock.vy += (-rock.y * 170 - rock.vy * 5) * dt;
+        rock.y += rock.vy * dt;
       }
-      const x = pos.x + rock.x;
+      const x = pos.x + rock.x, y = pos.y + rock.y;
       const radius = Math.max(20, size.w * ART.r / ART.w);
       const vx = last.vx + ((x - last.x) / dt - last.vx) * 0.5;      // сглаживание: палец присылает позиции рывками
-      const vy = last.vy + ((pos.y - last.y) / dt - last.vy) * 0.5;
+      const vy = last.vy + ((y - last.y) / dt - last.vy) * 0.5;
       snow.jolt(clamp((vx - last.vx) / radius, -9, 9) * 0.6, clamp((vy - last.vy) / radius, -9, 9) * 0.6);
-      Object.assign(last, { x, y: pos.y, vx, vy, time: now });
+      Object.assign(last, { x, y, vx, vy, time: now });
       const alive = snow.step(dt);
-      const calm = Math.abs(rock.x) < 0.15 && Math.abs(rock.v) < 2;
-      node.style.transform = calm ? '' : `translateX(${rock.x.toFixed(1)}px) rotate(${clamp(rock.x * 0.8, -16, 16).toFixed(2)}deg)`;
+      const calm = Math.hypot(rock.x, rock.y) < 0.15 && Math.hypot(rock.v, rock.vy) < 2;
+      node.style.transform = calm ? '' : `translateX(${rock.x.toFixed(1)}px) translateY(${rock.y.toFixed(1)}px) rotate(${clamp(rock.x * 0.8, -16, 16).toFixed(2)}deg)`;
       paint();
       if (alive || drag || !calm) wake();
-      else { Object.assign(rock, { x: 0, v: 0 }); last.time = 0; }
+      else { Object.assign(rock, { x: 0, y: 0, v: 0, vy: 0 }); last.time = 0; }
     } catch (error) { report('кадр', error); }
   }
 
@@ -405,7 +408,7 @@ function start() {
     drag.moved = true;
     clearTimeout(hold);
     closeMenu();
-    if (drag.pinned) Object.assign(rock, { x: SWING * Math.tanh(dx / SWING), v: 0 });
+    if (drag.pinned) Object.assign(rock, { x: SWING * Math.tanh(dx / SWING), y: SWING_Y * Math.tanh(dy / SWING_Y), v: 0, vy: 0 });
     else moveTo(drag.ox + dx, drag.oy + dy);
     wake();
   });
