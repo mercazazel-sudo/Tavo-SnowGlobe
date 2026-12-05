@@ -1,0 +1,16 @@
+{
+  "plugin.name": "Winter Snow Globe",
+  "plugin.description": "A snow globe floating over the chat. Tap to shake it, drag to move it, long-press to pick a figure: fir tree, white fir tree, deer or Strenia. The same menu has a pin: a pinned globe only swings in place. Size, visibility and figure are also in the plugin settings. Requires Advanced Rendering.",
+  "settings.show": "Show the globe",
+  "settings.scale": "Size, %",
+  "settings.figure": "Figure inside",
+  "settings.help": "Tap: shake. Drag: move. Long-press: figures, pin and back to the corner. A pinned globe only swings in place.",
+  "figure.tree": "Fir tree",
+  "figure.treeWhite": "White fir tree",
+  "figure.deer": "Deer",
+  "figure.strenia": "Strenia",
+  "runtime.label": "Snow globe: tap to shake",
+  "runtime.home": "Back to the corner",
+  "runtime.pin": "Pin",
+  "runtime.unpin": "Unpin"
+}

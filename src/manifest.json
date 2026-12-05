@@ -1,0 +1,95 @@
+{
+  "specVersion": 2,
+  "id": "com.azazel.wintersnowglobe",
+  "name": {
+    "$t": "plugin.name"
+  },
+  "version": "1.2.0",
+  "author": "Azazel",
+  "description": {
+    "$t": "plugin.description"
+  },
+  "localization": {
+    "defaultLocale": "ru",
+    "resources": {
+      "ru": "locales/ru.json",
+      "en": "locales/en.json"
+    }
+  },
+  "permissions": [
+    "variable"
+  ],
+  "contributes": {
+    "htmlFragments": [
+      {
+        "id": "globe",
+        "src": "ui/globe.html",
+        "mount": "/chat/body/end"
+      }
+    ],
+    "settings": {
+      "schema": [
+        {
+          "key": "show",
+          "type": "switch",
+          "label": {
+            "$t": "settings.show"
+          },
+          "default": true
+        },
+        {
+          "key": "scale",
+          "type": "slider",
+          "label": {
+            "$t": "settings.scale"
+          },
+          "min": 60,
+          "max": 200,
+          "step": 10,
+          "default": 100
+        },
+        {
+          "key": "figure",
+          "type": "select",
+          "label": {
+            "$t": "settings.figure"
+          },
+          "default": "tree",
+          "options": [
+            {
+              "value": "tree",
+              "label": {
+                "$t": "figure.tree"
+              }
+            },
+            {
+              "value": "treeWhite",
+              "label": {
+                "$t": "figure.treeWhite"
+              }
+            },
+            {
+              "value": "deer",
+              "label": {
+                "$t": "figure.deer"
+              }
+            },
+            {
+              "value": "strenia",
+              "label": {
+                "$t": "figure.strenia"
+              }
+            }
+          ]
+        },
+        {
+          "type": "info",
+          "icon": "info",
+          "text": {
+            "$t": "settings.help"
+          }
+        }
+      ]
+    }
+  }
+}

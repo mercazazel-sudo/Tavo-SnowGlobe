@@ -1,0 +1,11 @@
+.wsg-globe, .wsg-menu { position: fixed; z-index: 900; box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.wsg-globe { touch-action: none; cursor: grab; transform-origin: 50% 90%; }
+.wsg-globe canvas { display: block; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 5px 6px rgb(0 0 0 / .45)); }
+.wsg-globe[hidden], .wsg-menu[hidden] { display: none !important; }
+.wsg-globe:focus-visible { outline: 2px dashed #d9b45a; outline-offset: 3px; border-radius: 10px; }
+.wsg-menu { display: flex; gap: 6px; padding: 6px; border-radius: 16px; background: rgb(18 26 46 / .94); border: 1px solid rgb(217 180 90 / .6); box-shadow: 0 8px 22px rgb(0 0 0 / .45); }
+.wsg-menu button { width: 46px; height: 56px; margin: 0; padding: 4px; display: flex; align-items: center; justify-content: center; border-radius: 11px; border: 1px solid transparent; background: rgb(255 255 255 / .08); color: #f1d58a; font-size: 24px; line-height: 1; cursor: pointer; }
+.wsg-menu button[aria-pressed="true"] { border-color: #d9b45a; background: rgb(217 180 90 / .22); }
+.wsg-menu img { max-width: 100%; max-height: 100%; pointer-events: none; }
+.wsg-globe.is-pinned { cursor: ew-resize; }
+.wsg-menu .wsg-pin svg { pointer-events: none; }
